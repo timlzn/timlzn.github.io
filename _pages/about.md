@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: >
   PhD Student in Zoology, <a href='http://english.ioz.cas.cn/' target='_blank'>Institute of Zoology, Chinese Academy of Sciences</a>
@@ -26,7 +26,9 @@ latest_posts:
   enabled: false
 ---
 
-I am a PhD student in Zoology at the [Institute of Zoology, Chinese Academy of Sciences](http://english.ioz.cas.cn/) (2023–2027, expected), advised by Prof. Baocheng Guo. My research focuses on **freshwater fish biodiversity**, molecular ecology, and conservation. I combine field surveys across China's river basins with molecular tools such as DNA barcoding and environmental DNA (eDNA), and I am interested in how biodiversity is distributed in space, what drives those patterns, and how to translate them into conservation priorities for Chinese freshwater fishes.
+I study fish biodiversity: why different waters support different species, and what those patterns can tell us about conservation. My interests span rivers and the sea. I trained in marine science at the University of New South Wales and am now a PhD student in zoology at the [Institute of Zoology, Chinese Academy of Sciences](http://english.ioz.cas.cn/), advised by Prof. Baocheng Guo.
+
+One way I explore these questions is through field surveys. In the Irtysh River Basin, I collected fish and aquatic plants and recorded conditions at sampling sites. In the Yanshan and Taihang Mountains, I collected environmental DNA (eDNA) samples alongside fish specimens. I am interested in how these different sources of evidence can help us understand which species live where.
 
 ### Education
 
