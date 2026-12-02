@@ -22,4 +22,4 @@ latest_posts:
   enabled: false
 ---
 
-I’m interested in the biodiversity of river basins and how to conserve it. What I enjoy most is fieldwork: spending time on rivers, identifying fish, and getting to know their habitats firsthand.
+My interests span freshwater and marine biodiversity, with a particular focus on fish and the conservation of their habitats. Fieldwork is the part I enjoy most: identifying fish and seeing firsthand where and how they live.

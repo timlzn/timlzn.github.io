@@ -1,7 +1,28 @@
 ---
 layout: default
 ---
+<style>
+  .home-profile { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,32%); align-items:center; gap:clamp(2rem,6vw,4.2rem); padding-block:clamp(.5rem,2vw,1.4rem) 2.4rem; }
+  .home-profile .post-header { margin:0 0 1.25rem; }
+  .home-profile .post-title { margin:0 0 .65rem; }
+  .home-profile .desc { font-size:1rem; line-height:1.55; max-width:46ch; margin:0; }
+  .home-profile .home-prose { max-width:50ch; font-size:1.08rem; }
+  .home-profile .home-prose p { margin:0 0 .7rem; }
+  .home-profile .home-contact { display:flex; gap:1rem; align-items:center; margin-top:1.05rem; }
+  .home-profile .home-contact a { display:inline-grid; place-items:center; min-height:32px; font-size:1.4rem; }
+  .home-profile .profile { width:100%; max-width:none; margin:0; float:none; }
+  .home-profile .profile figure { margin:0; padding:0; border:0; background:transparent; }
+  .home-profile .profile img { display:block; width:100%; height:auto; border-radius:.55rem; box-shadow:none; }
+  .home-profile + h2 { margin:0 0 1rem; padding-top:1.4rem; border-top:1px solid var(--global-divider-color); }
+  @media (max-width:640px) {
+    .home-profile { grid-template-columns:1fr; gap:1.3rem; padding-bottom:1.6rem; }
+    .home-profile .profile { max-width:20rem; }
+  }
+</style>
 <div class="post">
+  <article>
+    <div class="home-profile">
+    <div>
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
@@ -13,9 +34,9 @@ layout: default
     <p class="desc">{{ page.subtitle }}</p>
   </header>
 
-  <article>
-    <div class="about-intro">
-    <div class="about-copy">{{ content }}</div>
+    <div class="home-prose">{{ content }}</div>
+    {% if page.social %}<div class="home-contact">{% social_links %}</div>{% endif %}
+    </div>
     {% if page.profile %}
       <div class="profile">
         {% if page.profile.image %}
@@ -26,8 +47,7 @@ layout: default
             {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
+          {% capture sizes %}(min-width: 641px) min(32vw, 300px), min(90vw, 320px){% endcapture %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Zhuning Liu holding a fish"
             cache_bust=true
@@ -63,14 +83,6 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-      </div>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
