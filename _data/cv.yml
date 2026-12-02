@@ -1,0 +1,124 @@
+cv:
+  name: Zhuning Liu
+  label: PhD Student in Zoology
+  email: timlzn0622@163.com
+  location: Beijing, China
+  image: ""
+  summary: PhD student in Zoology at the Institute of Zoology, Chinese Academy of Sciences, studying freshwater fish biodiversity, molecular ecology, and conservation.
+
+  social_networks:
+    - network: ResearchGate
+      username: Zhuning-Liu
+
+  sections:
+    Education:
+      - institution: Institute of Zoology, Chinese Academy of Sciences
+        location: Beijing, China
+        url: http://english.ioz.cas.cn/
+        area: Zoology
+        studyType: PhD
+        start_date: 2023
+        end_date: 2027
+        highlights:
+          - "Advisor: Prof. Baocheng Guo"
+          - "Expected graduation: 2027"
+
+      - institution: University of New South Wales
+        location: Sydney, Australia
+        area: Marine Science and Management
+        studyType: Master
+        start_date: 2020
+        end_date: 2022
+
+      - institution: McGill University
+        location: Montreal, Canada
+        area: Computer Science and Biology
+        studyType: BSc
+        start_date: 2016
+        end_date: 2020
+
+    Experience:
+      - company: Research Center for Eco-Environmental Sciences, Chinese Academy of Sciences
+        position: Research Assistant
+        location: Beijing, China
+        start_date: 2021-11
+        end_date: 2022-04
+        summary: Field surveys of large waterbirds along the middle and lower reaches of the Yangtze River.
+        highlights:
+          - "Organized and analyzed survey data to assess adult-to-juvenile ratios."
+
+      - company: Global Environmental Institute
+        position: Marine Program Assistant
+        location: Beijing, China
+        start_date: 2021-03
+        end_date: 2021-09
+        summary: Contributed to a ghost fishing case study report and an ASEAN-China mangrove conservation analysis.
+
+    Projects:
+      - name: The Third Xinjiang Scientific Expedition
+        summary: Aquatic biodiversity survey in the Irtysh River Basin, Xinjiang, China.
+        highlights:
+          - "Collected, identified, and organized fish and aquatic vascular plant specimens."
+          - "Recorded environmental data at sampling sites and interviewed locals about fisheries and water infrastructure."
+        start_date: 2023
+        end_date: 2024
+
+      - name: Survey of Animal Resources in Desert and Semi-Desert Areas of the Inner Mongolia Plateau
+        summary: Fish resource survey in Inner Mongolia, China.
+        highlights:
+          - "Collected, identified, and organized fish specimens."
+          - "Documented local farming practices and market conditions for commercially important fish species."
+        start_date: 2025
+        end_date: 2026
+
+      - name: Biodiversity Survey of the Yanshan and Taihang Mountains
+        summary: Fish diversity survey in Hebei and Beijing, China.
+        highlights:
+          - "Collected, identified, and organized fish specimens."
+          - "Collected eDNA samples at survey sites."
+        start_date: 2026
+        end_date: 2026
+
+    Publications:
+      - title: Biodiversity—The Cornerstone of Sustainable Aquaculture Development
+        authors:
+          - Zhuning Liu
+        publisher: Reviews in Aquaculture
+        releaseDate: 2025
+        summary: Insights from the breeding of approved fish varieties for aquaculture from 1996 to 2024 in China. Equal contribution.
+
+      - title: COI Barcoding Unveils Hidden Fish Diversity and Potential Cryptic Lineages in Inner Mongolia, China
+        authors:
+          - Y. Zhao
+          - M. Wang
+          - Zhuning Liu
+        publisher: Ecology and Evolution
+        releaseDate: 2026
+        summary: Equal contribution.
+
+      - title: Discovery of a New Distribution Site for Carassius carassius in the Irtysh River Basin
+        authors:
+          - X. Li
+          - X. Guan
+          - Zhuning Liu
+        publisher: Chinese Journal of Zoology
+        releaseDate: 2024
+        summary: In Chinese.
+
+    Skills:
+      - name: Programming
+        level: ""
+        icon: fa-solid fa-code
+        keywords: "Python, R, Java"
+
+      - name: Fieldwork
+        level: ""
+        icon: fa-solid fa-mountain-sun
+        keywords: "Field driving, fish species identification, specimen collection"
+
+    Languages:
+      - name: Mandarin
+        summary: "Native"
+
+      - name: English
+        summary: "Fluent"

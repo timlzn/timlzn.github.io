@@ -1,0 +1,6 @@
+# Optional: link co-authors in the publications page to their websites.
+# Key = lowercase last name. Add one block per person, e.g.:
+#
+# "guo":
+#   - firstname: ["Baocheng", "B."]
+#     url: https://example.com/baocheng-guo

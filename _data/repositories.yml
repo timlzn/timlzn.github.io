@@ -1,0 +1,10 @@
+# Used by the /repositories page (currently disabled).
+# To show GitHub repos, uncomment and fill in:
+#
+# github_users:
+#   - your-github-username
+#
+# repo_description_lines_max: 2
+#
+# github_repos:
+#   - your-github-username/repo-name
