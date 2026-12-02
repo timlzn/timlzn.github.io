@@ -3,12 +3,9 @@ layout: page
 title: Photography
 permalink: /photography/
 nav: false
-description: Personal photography — landscapes, wildlife, and everyday moments.
 images:
   photoswipe: true
 ---
-
-A personal collection of photographs, mostly taken along the way during fieldwork and travels.
 
 <!-- To add a photo:
      1. Put the image file in assets/img/photography/

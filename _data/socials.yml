@@ -4,7 +4,6 @@
 cv_pdf: /assets/pdf/cv.pdf # path to your CV PDF file
 email: timlzn0622@163.com # your email address
 research_gate_profile: Zhuning-Liu # ResearchGate slug, i.e. https://www.researchgate.net/profile/<this-value>
-rss_icon: true # comment this line to hide the RSS icon
 # github_username: # your GitHub username
 # scholar_userid: # your Google Scholar ID (https://scholar.google.com/citations?user=<this-value>)
 # orcid_id: # your ORCID iD (https://orcid.org/<this-value>)

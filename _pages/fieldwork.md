@@ -1,14 +1,11 @@
 ---
 layout: page
-title: Fieldwork
+title: Fieldwork Photos
 permalink: /fieldwork/
 nav: false
-description: Photos from scientific expeditions across China's rivers and mountains.
 images:
   photoswipe: true
 ---
-
-Snapshots from field surveys and scientific expeditions — sampling sites, habitats, and the people and specimens behind the work.
 
 <!-- To add a photo:
      1. Put the image file in assets/img/fieldwork/
