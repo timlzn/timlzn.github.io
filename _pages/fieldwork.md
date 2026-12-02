@@ -1,6 +1,6 @@
 ---
 layout: album
-title: Fieldwork in Action
+title: Work
 permalink: /fieldwork/
 nav: false
 photo_prefix: work-

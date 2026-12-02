@@ -2,17 +2,84 @@
 layout: page
 ---
 {% assign prefix = page.photo_prefix | prepend: '/assets/img/photography/' %}
+{% assign folder = page.title | downcase | prepend: '/assets/img/photography/' | append: '/' %}
 {% assign extensions = '.jpg,.jpeg,.png' | split: ',' %}
 {% assign photos = site.static_files | sort: 'path' %}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;">
+{% assign grouped = '' | split: '' %}
+{% assign legacy = '' | split: '' %}
 {% for photo in photos %}
-  {% assign start = photo.path | slice: 0, prefix.size %}
   {% assign extension = photo.extname | downcase %}
-  {% if start == prefix and extensions contains extension %}
-    {% assign label = photo.basename | remove_first: page.photo_prefix | replace: '-', ' ' | replace: '_', ' ' %}
-    <a href="{{ photo.path | relative_url | escape }}">
-      <img loading="lazy" decoding="async" src="{{ photo.path | relative_url | escape }}" alt="{{ page.title | escape }}: {{ label | escape }}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.4rem;">
-    </a>
+  {% unless extensions contains extension %}{% continue %}{% endunless %}
+  {% assign start = photo.path | slice: 0, folder.size %}
+  {% assign old_start = photo.path | slice: 0, prefix.size %}
+  {% if start == folder %}
+    {% assign parts = photo.path | remove_first: folder | split: '/' %}
+    {% if parts.size == 3 %}{% assign grouped = grouped | push: photo %}{% endif %}
+  {% elsif old_start == prefix %}
+    {% assign legacy = legacy | push: photo %}
   {% endif %}
 {% endfor %}
+{% assign years = grouped | group_by_exp: 'p', "p.path | split: '/' | slice: -3, 1 | first" | sort: 'name' | reverse %}
+<div id="album-grid">
+{% for year in years %}
+  <details class="album-year">
+    <summary>{{ year.name | escape }}</summary>
+    {% assign places = year.items | group_by_exp: 'p', "p.path | split: '/' | slice: -2, 1 | first" | sort: 'name' %}
+    {% for place in places %}
+      <details class="album-place">
+        <summary>{{ place.name | replace: '_', ' ' | escape }}</summary>
+        {% include album-cards.liquid photos=place.items %}
+      </details>
+    {% endfor %}
+  </details>
+{% endfor %}
+{% if legacy.size > 0 %}
+  <details class="album-year"><summary>Undated</summary>
+    {% include album-cards.liquid photos=legacy %}
+  </details>
+{% endif %}
 </div>
+<style>
+  .album-year { border-top:1px solid var(--global-divider-color); padding:.9rem 0; }
+  .album-year summary { cursor:pointer; color:var(--global-theme-color); }
+  .album-year > summary { font:600 1.45rem/1.5 var(--journal-serif, Georgia, serif); }
+  .album-place { margin:.65rem 0 .25rem 1.25rem; }
+  .album-place > summary { font-weight:600; padding:.35rem 0; }
+  .album-cards { margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr)); gap:1rem; }
+  @media (max-width:560px) {
+    .album-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  }
+  #album-viewer { position:fixed; inset:0; margin:auto; padding:0; border:0; background:transparent; max-width:94vw; max-height:88vh; overflow:visible; }
+  #album-viewer::backdrop { background:rgba(12,18,15,.9); }
+  #album-viewer img { display:block; width:auto; height:auto; max-width:94vw; max-height:86vh; }
+  #album-viewer button { position:absolute; top:0; right:0; width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; background:transparent; color:white; cursor:pointer; }
+  #album-viewer button span { width:24px; height:24px; display:grid; place-items:center; border:0; border-radius:2px; background:rgba(23,37,30,.25); }
+  #album-viewer button svg { display:block; filter:drop-shadow(0 0 1px #243129); }
+  #album-viewer button:focus-visible { outline:0; }
+  #album-viewer button:focus-visible svg { filter:drop-shadow(0 0 2px black); stroke-width:2.5; }
+  html:has(#album-viewer[open]) { overflow:hidden; }
+</style>
+<dialog id="album-viewer" aria-label="Photo viewer">
+  <img alt="">
+  <button type="button" autofocus aria-label="Close photo"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" focusable="false"><path d="M3 3L13 13M13 3L3 13"/></svg></span></button>
+</dialog>
+<script>
+  (() => {
+    const viewer = document.getElementById('album-viewer');
+    if (typeof viewer.showModal !== 'function') return;
+    const image = viewer.querySelector('img');
+    document.getElementById('album-grid').addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.focus({preventScroll:true});
+      image.alt = link.querySelector('img').alt;
+      image.src = link.href;
+      viewer.showModal();
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  })();
+</script>

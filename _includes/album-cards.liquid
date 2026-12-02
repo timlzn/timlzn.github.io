@@ -1,0 +1,8 @@
+<div class="album-cards">
+{% for photo in include.photos %}
+  {% assign label = photo.basename | remove_first: page.photo_prefix | replace: '-', ' ' | replace: '_', ' ' %}
+  <a href="{{ photo.path | relative_url | escape }}">
+    <img loading="lazy" decoding="async" src="{{ photo.path | relative_url | escape }}" alt="{{ page.title | escape }}: {{ label | escape }}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.4rem;">
+  </a>
+{% endfor %}
+</div>
