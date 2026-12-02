@@ -1,0 +1,18 @@
+---
+layout: page
+---
+{% assign prefix = page.photo_prefix | prepend: '/assets/img/photography/' %}
+{% assign extensions = '.jpg,.jpeg,.png' | split: ',' %}
+{% assign photos = site.static_files | sort: 'path' %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;">
+{% for photo in photos %}
+  {% assign start = photo.path | slice: 0, prefix.size %}
+  {% assign extension = photo.extname | downcase %}
+  {% if start == prefix and extensions contains extension %}
+    {% assign label = photo.basename | remove_first: page.photo_prefix | replace: '-', ' ' | replace: '_', ' ' %}
+    <a href="{{ photo.path | relative_url | escape }}">
+      <img loading="lazy" decoding="async" src="{{ photo.path | relative_url | escape }}" alt="{{ page.title | escape }}: {{ label | escape }}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.4rem;">
+    </a>
+  {% endif %}
+{% endfor %}
+</div>

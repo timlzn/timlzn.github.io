@@ -5,9 +5,10 @@ nav: true
 nav_order: 4
 dropdown: true
 children:
-  - title: Fieldwork Photos
+  - title: Fieldwork in Action
     permalink: /fieldwork/
-  - title: divider
-  - title: Photography
+  - title: Habitats
     permalink: /photography/
+  - title: Fishes
+    permalink: /photos/fishes/
 ---
