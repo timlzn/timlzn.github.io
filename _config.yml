@@ -2,7 +2,7 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: # the website title (if blank, full name will be used instead)
+title: blank # set to "blank" to use first_name + last_name as the site title
 first_name: Zhuning
 last_name: Liu
 contact_note: >
